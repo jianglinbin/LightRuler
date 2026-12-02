@@ -1,0 +1,52 @@
+// lightruler.rc.in —— 由 CMakeLists.txt configure_file 生成最终 .rc
+// 版本号单一真值为 CMake project(VERSION)（AGENTS.md §0），经 @RC_FILEVERSION@ 注入
+#pragma code_page(65001)
+
+#include <winver.h>
+
+// 程序图标：首个图标资源即 exe 在资源管理器/任务管理器中显示的图标
+1 ICON "@ICON_PATH@"
+
+1 VERSIONINFO
+FILEVERSION     @RC_FILEVERSION@
+PRODUCTVERSION  @RC_FILEVERSION@
+FILEFLAGSMASK   0x3fL
+FILEFLAGS       0x0L
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+FILESUBTYPE     0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        // 简体中文 / Unicode（任务管理器启动项「名称」读 FileDescription）
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "FileDescription",  "LightRuler 屏幕亮度调节"
+            VALUE "ProductName",      "LightRuler"
+            VALUE "ProductVersion",   "@PROJECT_VERSION@.0"
+            VALUE "FileVersion",      "@PROJECT_VERSION@.0"
+            VALUE "InternalName",     "lightruler"
+            VALUE "OriginalFilename", "lightruler.exe"
+            VALUE "CompanyName",      "LightRuler Project"
+            VALUE "LegalCopyright",   "Copyright (C) 2026 LightRuler Project"
+            VALUE "Comments",         "Windows 屏幕亮度调节工具：DDC/CI 硬件调光 + Gamma 软调深调 + 护眼色温，显示器即插即用。"
+        END
+        // 英文回退块（未命中 zh-CN 区域设置时使用）
+        BLOCK "000004b0"
+        BEGIN
+            VALUE "FileDescription",  "LightRuler Screen Brightness"
+            VALUE "ProductName",      "LightRuler"
+            VALUE "ProductVersion",   "@PROJECT_VERSION@.0"
+            VALUE "FileVersion",      "@PROJECT_VERSION@.0"
+            VALUE "InternalName",     "lightruler"
+            VALUE "OriginalFilename", "lightruler.exe"
+            VALUE "CompanyName",      "LightRuler Project"
+            VALUE "LegalCopyright",   "Copyright (C) 2026 LightRuler Project"
+            VALUE "Comments",         "Windows screen brightness tool: DDC/CI hardware dimming + gamma deep-dim + eye-care color temperature, plug-and-play monitors."
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 0x04b0
+    END
+END

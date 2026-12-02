@@ -1,0 +1,20 @@
+# 产物与源分离（AGENTS.md §0）：构建产物、日志、临时文件不进版本库
+build/
+out/
+dist/
+.vs/
+*.log
+*.user
+*.tmp
+.cache/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+
+# 开发过程文档（公开仓惯例：不入库）
+ledger/
+.workbuddy/
+workbuddy/
+docs/
+tools/
